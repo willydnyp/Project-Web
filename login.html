@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f1f1;
+      display: flex;
+      align-items: center;
+      background: url('bokunohero4.jpg') no-repeat;
+      background-size: cover;
+      background-position: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-container {
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, .5);
+      backdrop-filter: blur(20px);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ffff;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: black;
+    }
+
+    input[type="username"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .p {
+      text-decoration: none;
+    color: #fff;
+    }
+
+    button {
+      width: 100%;
+      background-color: #007BFF;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+      color: red;
+    }
+
+    .link {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .link a {
+      color: #007BFF;
+      text-decoration: none;
+    }
+
+    .link a:hover {
+      text-decoration: underline;
+    }
+   /* Popup */
+.popup-container {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-box {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 240px;
+}
+
+.popup-box h3 {
+  margin-bottom: 10px;
+}
+
+.popup-box button {
+  padding: 8px 15px;
+  border: none;
+  background: #007BFF;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input type="username" id="username" name="username" required placeholder="Username" />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required placeholder="********" />
+
+     <button type="submit" class="p">Masuk</button>
+
+    </form>
+
+    <div class="message" id="message"></div>
+
+    <div class="link">
+      Belum punya akun? <a href="daftar.html">Daftar</a>
+    </div>
+  </div>
+  <!-- POPUP -->
+<div id="popup" class="popup-container">
+  <div class="popup-box">
+    <h3 id="popupTitle"></h3>
+    <p id="popupText"></p>
+    <button id="closePopup">OK</button>
+  </div>
+</div>
+
+
+<script>
+  function buyNow(productName) {
+  alert(`Terima kasih telah membeli ${productName}!\nTim kami akan segera menghubungi Anda.`);
+}
+
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  const popup = document.getElementById("popup");
+  const popupTitle = document.getElementById("popupTitle");
+  const popupText = document.getElementById("popupText");
+  const closePopup = document.getElementById("closePopup");
+
+  // LOGIKA AND
+  if (username === "willy" && password === "12345") {
+    popupTitle.textContent = "Login Berhasil";
+    popupText.textContent = "Selamat datang!";
+    popup.style.display = "flex";
+
+    closePopup.onclick = () => {
+      popup.style.display = "none";
+      window.location.href = "index.html";
+    };
+
+  } else {
+    popupTitle.textContent = "Login Gagal";
+    popupText.textContent = "Username atau password salah.";
+    popup.style.display = "flex";
+
+    closePopup.onclick = () => {
+      popup.style.display = "none";
+    };
+  }
+});
+
+</script>
+
+</body>
+</html>

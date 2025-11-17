@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     *
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: gray;
+      background: url('bokunohero4.jpg') no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .order-details {
+      flex: 2;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #000000;
+      border-radius: 5px;
+      margin-top: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      background-color: #2194d2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1a76a7;
+    }
+
+    .back-btn {
+      margin-top: 15px;
+      display: inline-block;
+      text-decoration: underline;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .popup {
+      background: white;
+      border-radius: 15px;
+      text-align: center;
+      padding: 30px 40px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+      animation: zoomIn 0.3s ease;
+      max-width: 400px;
+    }
+
+    .popup h2 {
+      color: #ff6600;
+      margin-bottom: 10px;
+    }
+
+    .popup p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .popup img {
+      width: 80px;
+      margin-bottom: 15px;
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes zoomIn {
+      from {transform: scale(0);}
+      to {transform: scale(1);}
+    }
+
+    @keyframes pop {
+      0% {transform: scale(0.5);}
+      100% {transform: scale(1);}
+    }
+
+    .popup button {
+      background: #ff6600;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .text {
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .option {
+      width: 103%;
+      height: 30px;
+      border-radius: 5px;
+      border: 1px solid #000000;
+    }
+ 
+
+    </style>
+</head>
+<body>
+    <div class="order-details">
+        <h3>Alamat Penerima</h3>
+        <form id="order-form">
+          <label>Nama Lengkap</label><input type="text" placeholder="Nama Lengkap" required>
+          <label>No. Telepon</label><input type="text" placeholder="+62-----" required>
+          <label>Nama Jalan</label><input type="text" placeholder="Jl. Boulayar" required>
+          <label>RT/RW</label><input type="text" placeholder="RT 01/RW 01" required>
+          <label>Kelurahan/Desa dan Kecamatan</label><input type="text" placeholder="Kel. Sindangkerta, Kec. Maja" required>
+          <label>Kota/Kabupaten dan Provinsi</label><input type="text" placeholder="Majalengka, Jawa Barat" required>
+          <label>Kode Pos</label><input type="text" placeholder="17113" required>
+          <label>Metode Pembayaran</label>
+          <select class="option" required>
+            <option value="">Pilih Metode Pembayaran</option>
+            <option value="Dana">Dana</option>
+            <option value="Gopay">Gopay</option>
+            <option value="E-Wallet">E-Wallet</option>
+            <option value="Bayar di tempat (COD)">Bayar di tempat (COD)</option>
+          </select>
+        </form>
+          <button type="submit"><a href="berhasil.html" class="text">Kirim Pesanan</a></button>
+        </form>
+        <div class="back-btn" id="back"><button><a href="index.html" class="text">Kembali ke Beranda</button> </a></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
